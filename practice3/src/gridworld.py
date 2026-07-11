@@ -13,7 +13,8 @@ for _d in '123456789':
 
 WALL = '#'
 # Thứ tự: U, D, L, R
-MOVES = [{-1,0}, {1,0}, {0,-1}, {0,1}]
+MOVES = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
 MOVE_NAMES = ['U', 'D', 'L', 'R']
 
 class Grid:
@@ -36,7 +37,7 @@ class Grid:
         return 0 <= r < self.R and 0 <= c < self.C and self.grid[r][c] != WALL
     
     def enter_cost(self, r, c):
-        TERRAIN.get(self.grid[r][c], 1)
+        return TERRAIN.get(self.grid[r][c], 1)
 
     def neighbors(self, node):
         r, c = node
@@ -65,8 +66,7 @@ def parse_map(text):
 def load_map(path):
     with open(path, encoding='utf-8') as f:
         return parse_map(f.read())
-
-
+    
 def manhattan(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
@@ -81,8 +81,21 @@ def reconstruct(parent, node):
 def fuel_of_path(grid, path):
     if not path:
         return 0
-        
     return sum(grid.enter_cost(r, c) for (r, c) in path[1:])
+
+def visualize(grid, path, order):
+    board = [row[:] for row in grid.grid]
+    for r, c in order:
+        if board[r][c] not in ("S", "G", "#"):
+            board[r][c] = "+"
+    if path:
+        for r, c in path:
+            if board[r][c] not in ("S", "G"):
+                board[r][c] = "*"
+    print("\nVISUALIZATION")
+    print("Legend: * = PATH, + = EXPANDED\n")
+    for row in board:
+        print(" ".join(row))
 
 if __name__ == '__main__':
     g = load_map('D:\TriTueNhanTao_CS2401\practice3\my-robot\\testcases\map_M1.txt')

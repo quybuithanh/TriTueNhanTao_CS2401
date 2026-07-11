@@ -1,0 +1,12 @@
+PATH:  (0,0) (0,1) (0,2) (0,3) (0,4)
+COST: 13
+STEPS: 4
+EXPANDED: 5
+ORDER: (0,0) (0,1) (0,2) (0,3) (0,4)
+
+VISUALIZATION
+Legend: * = PATH, + = EXPANDED
+
+S * * * G
+. # # # ~
+. . . . .
